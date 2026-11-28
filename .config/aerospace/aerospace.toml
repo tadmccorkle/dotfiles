@@ -9,36 +9,35 @@ automatically-unhide-macos-hidden-apps = true
 
 [[on-window-detected]]
 # HACK: avoid issues with ghostty's native tabs
-if.app-id = 'com.mitchellh.ghostty'
+if = 'test %{app-bundle-id} = com.mitchellh.ghostty'
 run = ['layout floating']
 
 [[on-window-detected]]
-if.app-id = 'com.superlogical.rex'
+if = 'test %{app-bundle-id} = com.superlogical.rex'
 run = ['move-node-to-workspace 0']
 
 [[on-window-detected]]
-if.app-id = 'com.jetbrains.rider'
+if = 'test %{app-bundle-id} = com.jetbrains.rider'
 run = ['move-node-to-workspace 1']
 
 [[on-window-detected]]
-if.app-id = 'com.jetbrains.CLion'
+if = 'test %{app-bundle-id} = com.jetbrains.CLion'
 run = ['move-node-to-workspace 1']
 
 [[on-window-detected]]
-if.app-id = 'com.spotify.client'
+if = 'test %{app-bundle-id} = com.spotify.client'
 run = ['move-node-to-workspace 7']
 
 [[on-window-detected]]
-if.app-id = 'com.obsproject.obs-studio'
+if = 'test %{app-bundle-id} = com.obsproject.obs-studio'
 run = ['move-node-to-workspace 5']
 
 [[on-window-detected]]
-if.app-id = 'com.apple.MobileSMS'
+if = 'test %{app-bundle-id} = com.apple.MobileSMS'
 run = ['move-node-to-workspace 8']
 
 [[on-window-detected]]
-if.app-id = 'com.brave.Browser'
-if.during-aerospace-startup = true
+if = 'test %{app-bundle-id} = com.brave.Browser'
 run = ['move-node-to-workspace 9']
 
 # keys:
