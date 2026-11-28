@@ -14,13 +14,23 @@ pb_path() {
 	esac
 }
 
+if [ -x "$(command -v nvim)" ]; then
+	export GIT_EDITOR=nvim
+	export EDITOR=nvim
+else
+	export GIT_EDITOR=vim
+	export EDITOR=vim
+fi
+
 if [ -z "$XDG_CONFIG_HOME" ]; then export XDG_CONFIG_HOME="$HOME/.config"; fi
 if [ -z "$XDG_DATA_HOME" ]; then export XDG_DATA_HOME="$HOME/.local/share"; fi
-if [ -d "/opt/homebrew" ]; then pf_path "/opt/homebrew/opt/postgresql@17/bin"; fi
 if [ -z "$PNPM_HOME" ]; then export PNPM_HOME="$HOME/Library/pnpm"; fi
 pf_path $PNPM_HOME
 if [ -f "$HOME/.cargo/env" ]; then . "$HOME/.cargo/env"; fi
 if [ -z "$DOTNET_ROOT" ]; then export DOTNET_ROOT="$HOME/.dotnet"; fi
+if [ -d "/opt/homebrew" ]; then pf_path "/opt/homebrew/opt/postgresql@17/bin"; fi
+pf_path "$HOME/.opencode/bin"
+pf_path "$HOME/.docker/bin"
 pf_path "$HOME/.dotnet/tools"
 pf_path "$HOME/.dotnet"
 pf_path "$HOME/go/bin"

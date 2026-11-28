@@ -1,5 +1,8 @@
 after-login-command = []
-after-startup-command = ['exec-and-forget open -ga ghostty.app']
+after-startup-command = [
+	'exec-and-forget open -ga rex.app',
+	'exec-and-forget open -ga "Brave Browser.app"'
+]
 start-at-login = true
 
 automatically-unhide-macos-hidden-apps = true
@@ -10,13 +13,16 @@ if.app-id = 'com.mitchellh.ghostty'
 run = ['layout floating']
 
 [[on-window-detected]]
-if.app-id = 'com.mitchellh.ghostty'
-if.during-aerospace-startup = true
-run = ['move-node-to-workspace 1']
+if.app-id = 'com.superlogical.rex'
+run = ['move-node-to-workspace 0']
 
 [[on-window-detected]]
 if.app-id = 'com.jetbrains.rider'
-run = ['move-node-to-workspace 2']
+run = ['move-node-to-workspace 1']
+
+[[on-window-detected]]
+if.app-id = 'com.jetbrains.CLion'
+run = ['move-node-to-workspace 1']
 
 [[on-window-detected]]
 if.app-id = 'com.spotify.client'
@@ -29,6 +35,11 @@ run = ['move-node-to-workspace 5']
 [[on-window-detected]]
 if.app-id = 'com.apple.MobileSMS'
 run = ['move-node-to-workspace 8']
+
+[[on-window-detected]]
+if.app-id = 'com.brave.Browser'
+if.during-aerospace-startup = true
+run = ['move-node-to-workspace 9']
 
 # keys:
 # - Letters.        a, b, c, ..., z
@@ -91,7 +102,6 @@ run = ['move-node-to-workspace 8']
     alt-right = 'workspace --wrap-around next'
 
     alt-enter = ['exec-and-forget open -na ghostty.app']
-    alt-shift-enter = 'exec-and-forget wezterm cli spawn --new-window'
 
     alt-shift-semicolon = 'mode service'
     alt-shift-r = 'mode resize'

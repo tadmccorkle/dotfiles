@@ -15,14 +15,6 @@ __prompt_info() {
 
 PS1="$CYAN\u@\h$DEFCOL:$BLUE\w$YELLOW\$(__prompt_info)$DEFCOL $ "
 
-if [ -x "$(command -v nvim)" ]; then
-	export GIT_EDITOR=nvim
-	export EDITOR=nvim
-else
-	export GIT_EDITOR=vim
-	export EDITOR=vim
-fi
-
 if [ -x "$(command -v fzf)" ]; then
 	eval "$(fzf --bash)"
 fi
@@ -30,8 +22,8 @@ fi
 dotfiles() { git --git-dir="$HOME/.dotfiles/" --work-tree="$HOME" "$@"; }
 path() { sed 's/:/\n/g' <<< $PATH; }
 
-if [ -f "$HOME/.config/bash/_windows" ]; then
-	. "$HOME/.config/bash/_windows"
+if [ -f "$HOME/.config/sh/_windows" ]; then
+	. "$HOME/.config/sh/_windows"
 fi
 
 . "$HOME/.config/sh/alias"

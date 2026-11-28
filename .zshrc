@@ -73,14 +73,6 @@ bindkey ' ' magic-space
 #
 # other setup
 #
-if [ -x "$(command -v nvim)" ]; then
-	export GIT_EDITOR=nvim
-	export EDITOR=nvim
-else
-	export GIT_EDITOR=vim
-	export EDITOR=vim
-fi
-
 if [[ -x "$(command -v fzf)" ]]; then
 	source <(fzf --zsh)
 fi
