@@ -7,7 +7,7 @@ Dotfiles that support my Windows (PowerShell 7 or Git Bash) and macOS (zsh) conf
 ### macOS
 
 - [Homebrew](https://brew.sh/) — required to apply the `.Brewfile`, which installs the rest of the CLI tools (Neovim, Node.js, fzf, ripgrep, etc.).
-- [Rust](https://www.rust-lang.org/tools/install) — provides `cargo`, which the `.Brewfile` uses to install `ripgrep`.
+- [Rust](https://www.rust-lang.org/tools/install) — provides `cargo`, which might be used for some tools.
 
 ### Windows
 
@@ -131,8 +131,3 @@ Run these commands from your home directory (`cd "$HOME"`/`Set-Location $env:USE
    ```
 
 Now manage the local git repo in your `$HOME`/`$env:USERPROFILE` directory using `dotfiles` instead of `git` (e.g., `dotfiles status`, `dotfiles add .bashrc`, `dotfiles add -u`, `dotfiles commit`, etc.).
-
-# acknowledgements
-
-- https://news.ycombinator.com/item?id=11071754
-- https://www.atlassian.com/git/tutorials/dotfiles
