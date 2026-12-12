@@ -19,6 +19,7 @@ return {
 				"go",
 				"html",
 				"javascript",
+				"jsdoc",
 				"json",
 				"latex",
 				"lua",
