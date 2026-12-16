@@ -2,6 +2,7 @@ return {
 	{
 		"neovim/nvim-lspconfig",
 		dependencies = {
+			"saghen/blink.cmp", -- Register completion capabilities before enabling servers.
 			"williamboman/mason.nvim",
 			"williamboman/mason-lspconfig.nvim",
 			"WhoIsSethDaniel/mason-tool-installer.nvim",
@@ -17,6 +18,7 @@ return {
 		"folke/lazydev.nvim",
 		ft = "lua",
 		opts = {
+			integrations = { cmp = false },
 			library = {
 				{ path = "${3rd}/luv/library", words = { "vim%.uv" } },
 			},

@@ -173,9 +173,6 @@ require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
 -- --------------------- --
 -- language server setup --
 -- --------------------- --
-local capabilities = vim.lsp.protocol.make_client_capabilities()
-capabilities = require("cmp_nvim_lsp").default_capabilities(capabilities)
-
 local function ls_setup(name, settings)
 	if settings == true then
 		settings = {}
@@ -189,11 +186,7 @@ local function ls_setup(name, settings)
 		settings.setup()
 	end
 
-	local cfg = vim.tbl_deep_extend("force", {
-		capabilities = capabilities,
-	}, settings.config or {})
-
-	vim.lsp.config(name, cfg)
+	vim.lsp.config(name, settings.config or {})
 	vim.lsp.enable(name)
 end
 

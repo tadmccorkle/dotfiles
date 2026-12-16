@@ -1,10 +1,8 @@
 return {
 	{
-		"hrsh7th/nvim-cmp",
-		event = "InsertEnter",
+		"saghen/blink.cmp",
+		version = "1.*",
 		dependencies = {
-			"hrsh7th/cmp-nvim-lsp",
-			"hrsh7th/cmp-buffer",
 			{
 				"L3MON4D3/LuaSnip",
 				opts = {
@@ -12,7 +10,6 @@ return {
 					region_check_events = "CursorMoved,InsertEnter",
 				},
 			},
-			"saadparwaiz1/cmp_luasnip",
 		},
 		config = function()
 			require("tad.cmp")
