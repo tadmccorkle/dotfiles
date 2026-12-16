@@ -114,7 +114,7 @@ vim.api.nvim_create_autocmd("TermOpen", {
 -- highlight on yank
 vim.api.nvim_create_autocmd("TextYankPost", {
 	callback = function()
-		vim.highlight.on_yank()
+		vim.hl.hl_op()
 	end,
 	group = vim.api.nvim_create_augroup("YankHighlight", { clear = true }),
 	pattern = "*",

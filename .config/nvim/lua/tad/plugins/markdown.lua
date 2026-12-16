@@ -5,7 +5,7 @@ return {
 		opts = {
 			on_attach = function(bufnr)
 				local map = vim.keymap.set
-				local opts = { buffer = bufnr, silent = true }
+				local opts = { buf = bufnr, silent = true }
 				map({ "n", "i" }, "<M-o>", "<Cmd>MDListItemBelow<CR>", opts)
 				map({ "n", "i" }, "<M-O>", "<Cmd>MDListItemAbove<CR>", opts)
 				map("n", "<M-c>", "<Cmd>MDTaskToggle<CR>", opts)

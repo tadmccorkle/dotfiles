@@ -27,6 +27,6 @@ vim.api.nvim_create_autocmd("FileType", {
 				vim.cmd("lclose")
 			end
 			vim.cmd("normal! zt")
-		end, { buffer = args.buf, silent = true })
+		end, { buf = args.buf, silent = true })
 	end,
 })

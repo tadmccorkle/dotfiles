@@ -66,11 +66,6 @@ local langservers = {
 	-- omnisharp = true,
 	pyright = true,
 	rust_analyzer = true,
-	-- rust_analyzer = {
-	-- 	on_attach = function(client, bufnr)
-	-- 		require('inlayhints.rust').on_attach(client, bufnr)
-	-- 	end,
-	-- },
 	svelte = true,
 	tailwindcss = true,
 	templ = true,
@@ -223,7 +218,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 		-- mappings when a language server has attached to buffer
 		local map = vim.keymap.set
-		local bufopts = { noremap = true, silent = true, buffer = bufnr }
+		local bufopts = { noremap = true, silent = true, buf = bufnr }
 		map("n", "K", function()
 			vim.lsp.buf.hover(require("tad.layout").hover_float_opts --[[@as vim.lsp.buf.hover.Opts]])
 		end, bufopts)

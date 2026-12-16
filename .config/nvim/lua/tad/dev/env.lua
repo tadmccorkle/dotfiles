@@ -357,7 +357,7 @@ function M.setup()
 		"n",
 		"<CR>",
 		jump_to_output_ref,
-		{ noremap = true, silent = true, buffer = state.output_buf, desc = "dev: jump to error" }
+		{ noremap = true, silent = true, buf = state.output_buf, desc = "dev: jump to error" }
 	)
 
 	vim.api.nvim_create_user_command(USER_CMDS.run, function(a)

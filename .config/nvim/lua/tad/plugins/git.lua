@@ -1,10 +1,12 @@
 return {
+	{ "rickhowe/diffchar.vim", lazy = false },
 	{
 		"NeogitOrg/neogit",
 		dependencies = {
 			"nvim-lua/plenary.nvim",
 			{
-				"sindrets/diffview.nvim",
+				"dlyongemallo/diffview-plus.nvim",
+				version = "*",
 				config = function()
 					require("diffview").setup({
 						use_icons = false,
@@ -32,7 +34,7 @@ return {
 				local gs = require("gitsigns")
 
 				local function map(m, l, r)
-					vim.keymap.set(m, l, r, { buffer = bufnr })
+					vim.keymap.set(m, l, r, { buf = bufnr })
 				end
 
 				map("n", "]h", function()
@@ -56,7 +58,6 @@ return {
 				map("v", "<leader>hs", function() require("gitsigns").stage_hunk({ vim.fn.line("."), vim.fn.line("v") }) end)
 				map("v", "<leader>hr", function() require("gitsigns").reset_hunk({ vim.fn.line("."), vim.fn.line("v") }) end)
 				map("n", "<leader>hS", gs.stage_buffer)
-				map("n", "<leader>hu", gs.undo_stage_hunk)
 				map("n", "<leader>hR", gs.reset_buffer)
 
 				map("n", "<leader>hp", gs.preview_hunk)
@@ -64,7 +65,7 @@ return {
 				map("n", "<leader>hd", gs.diffthis)
 				map("n", "<leader>hD", function() require("gitsigns").diffthis("~") end)
 				map("n", "<leader>tb", gs.toggle_current_line_blame)
-				map("n", "<leader>td", gs.toggle_deleted)
+				map("n", "<leader>td", gs.preview_hunk_inline)
 			end,
 		},
 	},

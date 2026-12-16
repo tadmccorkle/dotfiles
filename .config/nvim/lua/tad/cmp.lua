@@ -5,6 +5,23 @@ for _, ft_path in ipairs(vim.api.nvim_get_runtime_file("lua/tad/snippets/*.lua",
 	loadfile(ft_path)()
 end
 
+local function in_treesitter_capture(name)
+	local row, col = unpack(vim.api.nvim_win_get_cursor(0))
+	-- Match cmp's insert-mode check: look at the byte before the cursor.
+	if vim.api.nvim_get_mode().mode == "i" then
+		col = col - 1
+	end
+	if col < 0 then
+		return false
+	end
+	for _, capture in ipairs(vim.treesitter.get_captures(0, { row - 1, col })) do
+		if capture.capture == name then
+			return true
+		end
+	end
+	return false
+end
+
 cmp.setup({
 	completion = {
 		completeopt = "menu,menuone,noinsert",
@@ -16,7 +33,7 @@ cmp.setup({
 			return true
 		else
 			local context = require("cmp.config.context")
-			return not context.in_treesitter_capture("comment") and not context.in_syntax_group("Comment")
+			return not in_treesitter_capture("comment") and not context.in_syntax_group("Comment")
 		end
 	end,
 	mapping = {
