@@ -56,8 +56,11 @@ Set-PSReadLineOption -Colors @{
 
 # other configuration, functions, aliases, etc.
 
-(Get-PSReadLineOption).MaximumHistoryCount = 5000
+Set-PSReadLineOption -MaximumHistoryCount 5000
 Set-PSReadLineOption -HistoryNoDuplicates
+
+Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
+Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
 
 function which ($Command) {
 	Get-Command -Name $Command -ErrorAction SilentlyContinue |
