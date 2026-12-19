@@ -1,3 +1,8 @@
+-- -S executes a Vim script: only trust Neovim's private Rex snapshots.
+rex.set("resume.trust.nvim", {
+  command = { "nvim", "-S", rex.match.under("~/.local/state/nvim/rex-sessions") },
+})
+
 -- Ghostty line scrolling (negative scrolls up, positive scrolls down).
 rex.bind("shift+up", "client.scroll.lines", { count = -1 })
 rex.bind("shift+down", "client.scroll.lines", { count = 1 })

@@ -14,6 +14,7 @@ return {
 				"cpp",
 				"css",
 				"dockerfile",
+				"doxygen",
 				"gitattributes",
 				"gitignore",
 				"go",
