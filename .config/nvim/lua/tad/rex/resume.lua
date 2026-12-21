@@ -77,7 +77,11 @@ vim.api.nvim_create_autocmd("VimEnter", {
 		end
 		vim.fn.mkdir(dir, "p", 448) -- 0700: snapshots are executable by :source.
 		local stat = uv.fs_lstat(dir)
-		if not stat or stat.type ~= "directory" or stat.mode % 512 ~= 448 or stat.uid ~= uv.os_get_passwd().uid then
+		local private = stat and stat.type == "directory"
+		if private and not uv.os_uname().sysname == "Windows_NT" then
+			private = stat.mode % 512 ~= 448 or stat.uid ~= uv.os_get_passwd().uid
+		end
+		if not private then
 			vim.notify("Rex resume needs a private (0700) directory: " .. dir, vim.log.levels.WARN)
 			return
 		end
