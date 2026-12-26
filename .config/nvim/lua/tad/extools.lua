@@ -5,7 +5,12 @@ local schemas = require("schemastore")
 
 local langservers = {
 	bashls = true,
-	clangd = true,
+	clangd = {
+		config = {
+			-- Keep header additions explicit via code actions or #include completion.
+			cmd = { "clangd", "--header-insertion=never" },
+		},
+	},
 	cssls = {
 		server_capabilities = {
 			documentFormattingProvider = false,
